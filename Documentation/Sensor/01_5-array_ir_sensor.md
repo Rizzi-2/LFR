@@ -27,6 +27,46 @@ The module provides a digital output and is compatible with microcontrollers ope
 | Operating temperature | -25°C to +105°C |
 | PCB dimensions | 75 mm × 42 mm × 15 mm |
 
+## Arduino UNO Wiring
+
+Connect the module to an Arduino UNO as follows:
+
+| Sensor module | Arduino UNO |
+| --- | --- |
+| OUT1 | D2 |
+| OUT2 | D3 |
+| OUT3 | D4 |
+| OUT4 | D5 |
+| OUT5 | D6 |
+| 5V / VCC | 5V |
+| GND | GND |
+
+Example:
+
+```text
+Sensor OUT1 ---- UNO D2
+Sensor OUT2 ---- UNO D3
+Sensor OUT3 ---- UNO D4
+Sensor OUT4 ---- UNO D5
+Sensor OUT5 ---- UNO D6
+Sensor 5V/VCC -- UNO 5V
+Sensor GND ----- UNO GND
+```
+
+The module can alternatively be supplied from 3.3 V if the board and its label support a 3.3 V supply connection. Use one supply pin only—do not connect both 3.3 V and 5 V supplies. Confirm the board silkscreen before wiring, as pin labels vary by module revision.
+
+The outputs can also be read from analog pins if other digital pins are needed:
+
+| Sensor module | Arduino UNO |
+| --- | --- |
+| OUT1 | A0 |
+| OUT2 | A1 |
+| OUT3 | A2 |
+| OUT4 | A3 |
+| OUT5 | A4 |
+
+This module's documented behavior is low output for black and high output for white. Module revisions and potentiometer/threshold settings can differ, so verify polarity by reading one channel with `digitalRead()` before relying on the sensor logic.
+
 ## 74HC14D Schmitt Trigger
 
 The 74HC14D is an electronic comparator circuit with hysteresis. Hysteresis uses two different voltage thresholds—an upper and a lower trip point—to convert noisy or slow analog signals into clean digital output.
@@ -45,3 +85,5 @@ The 74HC14D is an electronic comparator circuit with hysteresis. Hysteresis uses
 The 5-channel TCRT5000 infrared line tracking sensor module is a high-precision solution for robotics, automation, and DIY electronics projects. It enables accurate black/white line detection and works with a digital output interface and 3.3 V–5 V voltage compatibility.
 
 The module is suitable for educational projects, industrial automation, and smart vehicle systems, and offers reliable operation across its specified temperature range.
+
+NO CODE NEEDED AS TESTING CAN ALREADY BE DONE WITHOUT CODE
